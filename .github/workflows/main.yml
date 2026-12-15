@@ -40,7 +40,7 @@ jobs:
                 docker rm student-management || true
 
                 docker run -d \
-                --name student-management:${{ github.sha }} \
+                --name student-management \
                 --restart unless-stopped \
                 -p 5000:5000 \
                 ${{ secrets.DOCKER_USERNAME}}/student-management:${{ github.sha }}

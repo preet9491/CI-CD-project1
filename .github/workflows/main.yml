@@ -36,14 +36,15 @@ jobs:
             script: |
                 docker pull ${{ secrets.DOCKER_USERNAME}}/student-management:${{ github.sha }}
 
-                docker stop student-management:${{ github.sha }} || true
-                docker rm student-management:${{ github.sha }} || true
+                docker stop student-management || true
+                docker rm student-management || true
 
                 docker run -d \
                 --name student-management:${{ github.sha }} \
+                --restart unless-stopped \
                 -p 5000:5000 \
                 ${{ secrets.DOCKER_USERNAME}}/student-management:${{ github.sha }}
-                restart unless-stopped
+                
 
                 sleep 9
                 curl -f http://localhost:5000/health

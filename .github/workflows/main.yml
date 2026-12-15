@@ -31,9 +31,9 @@ jobs:
            with: 
             host: ${{ secrets.EC2_HOST }}
             username: ${{ secrets.EC2_USERNAME }}  
-            ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
+            key: ${{ secrets.EC2_SSH_KEY }}
                 
-            scripts: |
+            script: |
                 docker pull ${{ secrets.DOCKER_USERNAME}}/student-management:${{ github.sha }}
 
                 docker stop student-management:${{ github.sha }} || true
